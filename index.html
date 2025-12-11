@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <a href="vote.html">vote</a>
+    <a href="index.html">exam</a>
+</head>
+<body>
+    <div class="box">
+        <h1>BHAVISHYA VAANI</h1>
+        <h3>Enter Your Name</h3>
+        <input type="text" id="name"><br>
+        <button onclick="exam()">Check Result</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function exam() {
+            var name = document.getElementById("name").value;
+
+            // FIXED random formula
+            var marks = Math.floor(Math.random() * 101);
+
+            var resultText = "";
+            var resultClass = "";
+
+            // ALL your conditions MUST be inside the function
+
+            if (marks < 35) {
+                resultText = name + " failed in exam";
+                resultClass = "fail";
+            }
+            else {
+                resultClass = "Pass";
+            }
+
+            if (marks >= 75) {
+                resultText = name + " PASSED with distinction";
+            }
+            else if (marks >= 60) {
+                resultClass = "Pass";
+            }
+            else if (marks >= 50) {
+                resultText = name + " passed with first class";
+            }
+            else if (marks >= 35) {
+                resultClass = "Pass";
+            }
+            else {
+                resultText = "PASSED (just pass)";
+            }
+
+            document.getElementById("result").innerText = resultText;
+        }
+    </script>
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            align-items: center;
+            background-image:url(college.jpg);
+            background-size:cover ;
+            background-position: center;
+            background-repeat: no-repeat;
+            image-rendering:-webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+        }
+        div{
+    width: 500px;
+    height: 250px;
+    backdrop-filter: blur(20px);
+    border: 1px solid black;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 20px;
+    color: azure;
+}
+    </style>
+</body>
+</html>
